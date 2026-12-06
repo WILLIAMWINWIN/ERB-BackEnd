@@ -1,164 +1,60 @@
 <%- include('partials/header') %>
-<table>
-  <thead>
-    <tr>
-      <th width="300px" bgcolor="#7bb3e0" style=text-align:center>
-         <h1 style="font-family: Impact"><font color="#005AB5">Welcome!</font></h1>
-      </th>
-      <th width="10px" bgcolor="#ffffff"></th>
-      <th colspan="2" style=text-align:center>
-         <h2 style="font-family: Impact"><font color="#005AB5">Album Lists</font></h2>
-      </th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th width="300px" bgcolor="#7bb3e0" style=text-align:center>
-         <h4 style="font-family: Leelawadee"><%= profile[0].display_name %></h4>
-      </th>
-      <th width="10px" bgcolor="#ffffff"></th>
-      <th width="250px" style=text-align:center>
-         <h4 style="font-family: Impact">Yours</h4></th>
-      <th style=text-align:center>
-         <h4 width="700px" style="font-family: Impact">Others</h4>
-      </th>
-    </tr>
-    <tr>
-      <th width="300px" bgcolor="#7bb3e0" style=text-align:center>
-        <a href="/users/editUser">
-          <% if (profile[0].profile_pic == undefined || profile[0].profile_pic == "") { %>
-          <img id=noimage src="../no image_p.JPG" style="width: 80%">
-          <% } else { %>
-          <img id=profile-pic src="/top/<%= profile[0].login_id %>/<%= profile[0].profile_pic %>">
-          <% } %>
-        </a>
-      </th>
-      <th width="10px" bgcolor="#ffffff"></th>
-        <td width="250px">
-          <a href="/photolist?albumlist=<%=profile[0].login_id%>">
-            <% if (profile[0].profile_pic == undefined || profile[0].profile_pic == "") { %>
-            <img id=album-noimage src="../no image.jpg" style="width: 100%">
+<main class="container my-4">
+  <div class="row g-4">
+    <aside class="col-md-3 text-center p-4 rounded welcome-sidebar">
+      <h2 class="text-primary">Welcome!</h2>
+      <h4 class="mb-3"><%= profile.display_name %></h4>
+      <a href="/users/editUser" title="Edit Profile">
+        <% if (!profile.profile_pic) { %>
+          <img class="profile-avatar" src="/no image_p.JPG" alt="Default Avatar">
+        <% } else { %>
+          <img class="profile-avatar" src="/media/<%= encodeURIComponent(profile.login_id) %>/<%= encodeURIComponent(profile.profile_pic) %>" alt="Profile Picture">
+        <% } %>
+      </a>
+    </aside>
+
+    <section class="col-md-9">
+      <h2 class="text-primary mb-3">Album Lists</h2>
+      <div class="row g-4">
+        <div class="col-md-4 text-center">
+          <h4>Yours</h4>
+          <a href="/photolist?albumlist=<%= encodeURIComponent(profile.login_id) %>" class="d-block">
+            <% if (!profile.profile_pic) { %>
+              <img class="album-cover img-thumbnail" src="/no image.jpg" alt="Your Album">
             <% } else { %>
-            <img id=album-thumbnail src="/top/<%= profile[0].login_id %>/<%= profile[0].profile_pic %>">
+              <img class="album-cover img-thumbnail" src="/media/<%= encodeURIComponent(profile.login_id) %>/<%= encodeURIComponent(profile.profile_pic) %>" alt="Your Album">
             <% } %>
           </a>
-        </td>
-        <td width="700px"><div class="slideshow-container">
-          <% result.forEach((item) => { %>
-            <div class="mySlides">
-              <a href="/photolist?albumlist=<%= item.login_id %>">
-                <% if (item.profile_pic == undefined || item.profile_pic == "") { %>
-                   <img src="../no image.jpg" style="width: 100%">
-                <% } else { %>   
-                   <img src="/top/<%= item.login_id %>/<%= item.profile_pic %>" style="width: 100%">
-                <% } %>
-              </a>       
-            <span style="position: absolute; top: 0; left: 0; background-color:rgb(113, 175, 255);">
-            <font color="white">&nbsp;<%= item.login_id %>&nbsp;</font></span>
-            </div>
-          <% }) %>
-            <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
-            <a class="next" onclick="plusSlides(1)">&#10095;</a>
-        </td>
-    </tr>
-  </tbody>
-</table>
+        </div>
 
-<script>
-  let slideIndex = 0;
-    showSlides(slideIndex);      
-      function plusSlides(n) {
-        showSlides(slideIndex += n);
-      }
-      function currentSlide(n) {
-        showSlides(slideIndex = n);
-      }
-      function showSlides(n) {
-        let i;
-        let slides = document.getElementsByClassName("mySlides");
-        if (n >= slides.length) {slideIndex = 0}
-        if (n < 0) {slideIndex = slides.length -1}
-        for (i = 0; i < slides.length; i++) {
-          slides[i].style.display = "none";
-        }
-          slides[slideIndex].style.display = "block";
-      }
-</script>
-  
-<style>
-html, 
- body {
-  height: 100%;
-  margin:0;
-  padding:0;
-}  
-#profile-pic {
-  width: 250px;
-    margin: 0;
-      border-radius: 50%;
-      border-style: solid ;
-      border-color: #ffffff;
-      border-width: 3;
-      aspect-ratio: 1 / 1;
-      object-fit: cover
-}
-#noimage {
-  width: 200px;
-    margin: 0;
-      border-radius: 50%;
-      border-style: solid ;
-      border-color: #ffffff;
-      border-width: 3;
-      aspect-ratio: 1 / 1;
-      object-fit: cover  
-}
-#album-thumbnail {
-  position: sticky;
-  width: 250px;
-  border-style: dotted;
-  border-color: #7bb3e0;
-  border-width: 3;
-  object-fit: cover; 
-}
-#album-noimage {
-  position: sticky;
-  width: 250px;
-  border-style: dotted;
-  border-color: #7bb3e0;
-  border-width: 3;
-  object-fit: cover; 
-}
-* {
-  box-sizing:border-box
-}
-.slideshow-container {
-  max-width: 640px;
-  max-width: 480px;
-  position: sticky;
-  margin: auto;
-}
-.mySlides {
-  display: none;
-}
-.prev, .next {
-  cursor: pointer;
-  position: absolute;
-  top: 50%;
-  margin-top: -22px;
-  padding: 16px;
-  color: rgb(255, 255, 255);
-  font-size: 15px;
-}
-.prev {
-  left: 0;
-  border-radius: 3px 0 0 3px;
-}
-.next {
-  right: 0;
-  border-radius: 3px 0 0 3px;
-}
-.prev:hover, .next:hover {
-  background-color: rgba(22, 106, 175, 0.37);
-}
-</style>
+        <div class="col-md-8 text-center">
+          <h4>Others</h4>
+          <% if (others.length === 0) { %>
+            <p class="text-muted mt-4">No other photographer albums yet.</p>
+          <% } else { %>
+            <div class="slideshow-container position-relative mx-auto">
+              <% others.forEach((item, idx) => { %>
+                <div class="mySlides <%= idx === 0 ? 'd-block' : 'd-none' %>">
+                  <a href="/photolist?albumlist=<%= encodeURIComponent(item.login_id) %>">
+                    <% if (!item.profile_pic) { %>
+                      <img src="/no image.jpg" class="w-100 rounded" alt="<%= item.display_name %>">
+                    <% } else { %>
+                      <img src="/media/<%= encodeURIComponent(item.login_id) %>/<%= encodeURIComponent(item.profile_pic) %>" class="w-100 rounded" alt="<%= item.display_name %>">
+                    <% } %>
+                  </a>
+                  <span class="badge bg-primary position-absolute top-0 start-0 m-2"><%= item.login_id %></span>
+                </div>
+              <% }) %>
+              <% if (others.length > 1) { %>
+                <button type="button" id="slidePrev" class="slide-nav slide-prev" aria-label="Previous album">&#10094;</button>
+                <button type="button" id="slideNext" class="slide-nav slide-next" aria-label="Next album">&#10095;</button>
+              <% } %>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="/js/albumlist.js" defer></script>
 <%- include('partials/footer') %>
