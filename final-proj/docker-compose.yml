@@ -1,0 +1,35 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8888:8888"
+    environment:
+      NODE_ENV: production
+      PORT: 8888
+      MONGODB_URI: mongodb://mongo:27017
+      DB_NAME: PhotoShareShare
+      SESSION_SECRET: ${SESSION_SECRET:-change-this-session-secret-to-at-least-32-chars}
+      CSRF_SECRET: ${CSRF_SECRET:-change-this-csrf-secret-to-at-least-32-chars-now}
+      TRUST_PROXY: "false"
+      DATA_DIR: /app/data
+    volumes:
+      - photo_data:/app/data
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  mongo_data:
+  photo_data:

@@ -1,3 +1,10 @@
-<h1><%= message %></h1>
-<h2><%= error.status %></h2>
-<pre><%= error.stack %></pre>
+<%- include('partials/header') %>
+<main class="container p-5 my-5 border rounded">
+  <h1 class="text-danger">Error <%= error.status || 500 %></h1>
+  <p class="lead"><%= message %></p>
+  <% if (error.stack) { %>
+    <pre class="bg-light p-3 border rounded"><%= error.stack %></pre>
+  <% } %>
+  <a href="/" class="btn btn-primary mt-3">Back to Home</a>
+</main>
+<%- include('partials/footer') %>

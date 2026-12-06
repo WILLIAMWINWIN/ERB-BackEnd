@@ -1,197 +1,82 @@
 <%- include('partials/header') %>
- 
-    <form action ="/list/delePhoto" method="get">
+<main class="container p-4 my-4 border rounded" id="photoDetailRoot" data-is-owner="<%= isOwner ? 'true' : 'false' %>" data-album-id="<%= currentPhoto.login_id %>">
+  <div class="row align-items-center g-4">
+    <div class="col-auto">
+      <button type="button" id="btnPrevPhoto" class="btn btn-secondary">前一張</button>
+    </div>
+    <div class="col-md-5 text-center">
+      <img
+        id="mainPhotoImg"
+        src="/media/<%= encodeURIComponent(currentPhoto.login_id) %>/<%= encodeURIComponent(currentPhoto.filename) %>"
+        class="img-fluid rounded detail-main-img"
+        alt="Main Photo"
+      >
+    </div>
+    <div class="col-auto">
+      <button type="button" id="btnNextPhoto" class="btn btn-secondary">後一張</button>
+    </div>
+    <div class="col">
+      <ul class="list-group list-group-flush mb-3">
+        <li class="list-group-item"><strong>Name:</strong> <span id="mainName"><%= currentPhoto.filename %></span></li>
+        <li class="list-group-item"><strong>ISO:</strong> <span id="mainISO"><%= currentPhoto.ISO %></span></li>
+        <li class="list-group-item"><strong>Aperture:</strong> <span id="mainAperture"><%= currentPhoto.aperture %></span></li>
+        <li class="list-group-item"><strong>Shutter:</strong> <span id="mainShutter"><%= currentPhoto.shutter %></span></li>
+        <li class="list-group-item"><strong>EV:</strong> <span id="mainEV"><%= currentPhoto.EV %></span></li>
+      </ul>
+      <% if (isOwner) { %>
+        <button type="button" id="btnDeletePhoto" class="btn btn-danger" data-photo-id="<%= currentPhoto.id %>">刪除圖片</button>
+      <% } %>
+    </div>
+  </div>
 
-        <div class="container p-5 my-5 border" >             
-          <div class="user-details"  id="photoShow">
-            <table class="table table-striped">
-                <thead>
-                  <tr >
-                    <th>
-                      <th class="text-right" ><button type="button"  class="btn btn-secondary" onclick=btnActionF()> 前一張</button> </th>
-                    </th>
-                    <th class="text-right">
-                        <img src="/photolist/<%= result[0].login_id%>/<%= result[0].filename%>" class="mx-auto d-block text-right" width="450" height="450"><br>
-                    </th>
-                    <th class="text-left" ><button type="button" class="btn btn-secondary" onclick=btnActionB()> 後一張 </button></th>
-                    <th width="10">
-                        <p class="h4" style="font-family: Leelawadee" >Name: <%= result[0].filename%></p>
-                        <p class="h4" style="font-family: Leelawadee">ISO: <%= result[0].ISO%></p>
-                        <p class="h4" style="font-family: Leelawadee">Aperture: <%= result[0].aperture%></p>
-                        <p class="h4" style="font-family: Leelawadee">Shutter: <%= result[0].shutter%></p>
-                        <p class="h4" style="font-family: Leelawadee">EV: <%= result[0].EV%></p>
-                    </th>
-                    <%if(currentuser == result[0].login_id) {%>
-                      <th class="text-left">
-                        <button type="submit " class="btn btn-secondary" onclick="btnDele()">刪除圖片</button>
-                    <%} %> 
-                  </tr>
-                </thead>
-            </table>  
-            <input type= "hidden" id="hiddenField"  value=<%= result[0].filename%>>
-            <table class="table table-bordered">
-                <thead>
-                  <tr>
-                    <%if( result[0].raw1.filename != "") {%>
-                    <th >
-                        <img src="/photolist/<%= result[0].login_id%>/<%= result[0].raw1.filename%>" class="float-start" width="250" height="250"><br>
-                      </th>
-                      <th >
-                        <p class="h6" style="font-family: Leelawadee">Name: <%= result[0].raw1.filename%></p>
-                        <p class="h6" style="font-family: Leelawadee">ISO: <%= result[0].raw1.ISO%></p>
-                        <p class="h6" style="font-family: Leelawadee">Aperture: <%= result[0].raw1.aperture%></p>
-                        <p class="h6" style="font-family: Leelawadee">Shutter: <%= result[0].raw1.shutter%></p>
-                        <p class="h6" style="font-family: Leelawadee">EV: <%= result[0].raw1.EV%></p>
-                    </th>
-                    <%} %> 
-                    <%if( result[0].raw2.filename != "") {%>
-                    <th>
-                        
-                        <img src="/photolist/<%= result[0].login_id%>/<%= result[0].raw2.filename%>" class="float-start" width="250" height="250"><br>             
-                        
-                    </th>
-                    <th >
-                        <p class="h6" style="font-family: Leelawadee">Name: <%= result[0].raw2.filename%></p>
-                        <p class="h6" style="font-family: Leelawadee">ISO: <%= result[0].raw2.ISO%></p>
-                        <p class="h6" style="font-family: Leelawadee">Aperture: <%= result[0].raw2.aperture%></p>
-                        <p class="h6" style="font-family: Leelawadee">Shutter: <%= result[0].raw2.shutter%></p>
-                        <p class="h6" style="font-family: Leelawadee">EV: <%= result[0].raw2.EV%></p>
-                    </th>
-                    <%} %> 
-                  </tr>
-                </thead>
-            </table>    
+  <hr class="my-4">
+
+  <div class="row g-4">
+    <div class="col-md-6 <%= currentPhoto.raw1 && currentPhoto.raw1.filename ? '' : 'd-none' %>" id="raw1Card">
+      <div class="card">
+        <div class="card-body d-flex gap-3 align-items-center">
+          <img
+            id="raw1Img"
+            src="<%= currentPhoto.raw1 && currentPhoto.raw1.filename ? '/media/' + encodeURIComponent(currentPhoto.login_id) + '/' + encodeURIComponent(currentPhoto.raw1.filename) : '' %>"
+            class="img-thumbnail detail-raw-img"
+            alt="Raw Photo 1"
+          >
+          <div>
+            <h6>Raw 1</h6>
+            <p class="mb-1 small"><strong>Name:</strong> <span id="raw1Name"><%= currentPhoto.raw1 ? currentPhoto.raw1.filename : '' %></span></p>
+            <p class="mb-1 small"><strong>ISO:</strong> <span id="raw1ISO"><%= currentPhoto.raw1 ? currentPhoto.raw1.ISO : '' %></span></p>
+            <p class="mb-1 small"><strong>Aperture:</strong> <span id="raw1Aperture"><%= currentPhoto.raw1 ? currentPhoto.raw1.aperture : '' %></span></p>
+            <p class="mb-1 small"><strong>Shutter:</strong> <span id="raw1Shutter"><%= currentPhoto.raw1 ? currentPhoto.raw1.shutter : '' %></span></p>
+            <p class="mb-0 small"><strong>EV:</strong> <span id="raw1EV"><%= currentPhoto.raw1 ? currentPhoto.raw1.EV : '' %></span></p>
           </div>
-         </div>
-      </form>
-   
-      <script>
-      
-      //刪除圖片
-      function btnDele(){
-        alert("刪除此圖片:" +document.getElementById('hiddenField').value);
- 
-        fetch('/list/delePhoto?filename='+ document.getElementById('hiddenField').value , { method: 'GET' })
-        .then(response => response.json()) 
-        .then(data => { console.log('Success:', data);  window.history.back();}) 
-        .catch(error => { console.error('Error:', error); }); 
+        </div>
+      </div>
+    </div>
 
-      }
+    <div class="col-md-6 <%= currentPhoto.raw2 && currentPhoto.raw2.filename ? '' : 'd-none' %>" id="raw2Card">
+      <div class="card">
+        <div class="card-body d-flex gap-3 align-items-center">
+          <img
+            id="raw2Img"
+            src="<%= currentPhoto.raw2 && currentPhoto.raw2.filename ? '/media/' + encodeURIComponent(currentPhoto.login_id) + '/' + encodeURIComponent(currentPhoto.raw2.filename) : '' %>"
+            class="img-thumbnail detail-raw-img"
+            alt="Raw Photo 2"
+          >
+          <div>
+            <h6>Raw 2</h6>
+            <p class="mb-1 small"><strong>Name:</strong> <span id="raw2Name"><%= currentPhoto.raw2 ? currentPhoto.raw2.filename : '' %></span></p>
+            <p class="mb-1 small"><strong>ISO:</strong> <span id="raw2ISO"><%= currentPhoto.raw2 ? currentPhoto.raw2.ISO : '' %></span></p>
+            <p class="mb-1 small"><strong>Aperture:</strong> <span id="raw2Aperture"><%= currentPhoto.raw2 ? currentPhoto.raw2.aperture : '' %></span></p>
+            <p class="mb-1 small"><strong>Shutter:</strong> <span id="raw2Shutter"><%= currentPhoto.raw2 ? currentPhoto.raw2.shutter : '' %></span></p>
+            <p class="mb-0 small"><strong>EV:</strong> <span id="raw2EV"><%= currentPhoto.raw2 ? currentPhoto.raw2.EV : '' %></span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
 
-      // 向前一條數據
-          function btnActionF(){
-          var hiddenField = document.getElementById('hiddenField').value;
-          var curIndex = 0;
-
-          var picArray = '<%- JSON.stringify(resultAll )%>';
-          console.log(JSON.parse(picArray)); 
-
-          for (let i=0;i < JSON.parse(picArray).length;i++)
-          {
-            if(hiddenField == JSON.parse(picArray)[i].filename){
-               curIndex = i;
-            }
-          }
-          if(curIndex == 0){
-            alert("這是第一張照片！");
-          }
-          else{
-              drawPage(JSON.parse(picArray)[curIndex-1]);
-           }
-          }
-            
-
-      
-      // 向後一條數據
-        function btnActionB(){            
-          var curIndex = 0;
-          let hiddenField = document.getElementById('hiddenField').value;
-
-          var picArray = '<%- JSON.stringify(resultAll )%>';
-       
-          for (let i=0;i < JSON.parse(picArray).length;i++)
-          {
-            if(hiddenField == JSON.parse(picArray)[i].filename){
-               curIndex = i;
-            }
-          }
-          if(curIndex == JSON.parse(picArray).length-1){
-            alert("這是最後一張照片！");
-          }
-          else{
-            drawPage(JSON.parse(picArray)[curIndex+1]);
-            }
-        }
-
-        //頁面重新draw
-        function drawPage(dFile)
-        {
-          var s ="";
-          var loginID=" <%= result[0].login_id %>";
-          var curUser=" <%= currentuser %>";
-
-           //主圖
-           s +='<table class="table table-striped">';
-                s +=' <thead>';
-                s +=' <tr>';
-                s +=' <th class="text-right" ><button type="button"  class="btn btn-secondary" onclick=btnActionF()> 前一張</button> </th>';
-                s +=' <th class="text-center">';
-                s +=` <img src="/photolist/<%= result[0].login_id%>/${dFile.filename}" width='450' height='450'> `;
-                s +=' </th>';
-                s +=' <th class="text-right" ><button type="button" class="btn btn-secondary" onclick=btnActionB()> 後一張</button> </th>';
-                s +=' <th width="10">';
-                s +=" <p class='h4' style='font-family: Leelawadee'>Name:" + dFile.filename + "</p>";
-                s +=" <p class='h4' style='font-family: Leelawadee'>ISO:" + dFile.ISO + "</p>";
-                s +=" <p class='h4' style='font-family: Leelawadee'>Aperture: " + dFile.aperture + "</p>";
-                s +=" <p class='h4' style='font-family: Leelawadee'>Shutter:" + dFile.shutter + "</p>";
-                s +=" <p class='h4' style='font-family: Leelawadee'>EV:" + dFile.EV + "</p>";
-                s +=' </th>';
-                if( loginID == curUser)
-                {
-                  s +=' <th class="text-left"> <button type="submit "  class="btn btn-secondary" onclick="btnDele()">刪除圖片</button></th>';
-                }
-                s +=' </tr>';
-                s +=' </thead>';
-                s +=' </table>';
-
-                //當前頁面的filenname,隱藏數據
-                s +="<input type='hidden' id='hiddenField' name="+ dFile.filename + " value="+ dFile.filename +">";
-
-                //兩個小圖
-              s +='<table class="table table-striped">';
-              s +=' <thead>';
-              s +=' <tr>';
-              if(dFile.raw1.filename != "")
-              {
-                s +=` <th class='text-right'> <img src="/photolist/<%= result[0].login_id%>/${dFile.raw1.filename}" width='250' height='250'> `;
-                s +=' </th>';
-                s +=' <th>';
-                s +=" <p class='h6' style='font-family: Leelawadee'>Name:" +dFile.raw1.filename+ "</p>";
-                s +=" <p class='h6' style='font-family: Leelawadee'>ISO:" +dFile.raw1.ISO+ "</p>";
-                s +=" <p class='h6' style='font-family: Leelawadee'>Aperture: " +dFile.raw1.aperture+ "</p>";
-                s +=" <p class='h6' style='font-family: Leelawadee'>Shutter:" +dFile.raw1.shutter+ "</p>";
-                s +=" <p class='h6' style='font-family: Leelawadee'>EV:" +dFile.raw1.EV+ "</p>";
-                s +=' </th>';
-              }
-              if(dFile.raw2.filename != "")
-              {
-                s +=' <th class="text-right">';
-                s +=` <th class='text-right'> <img src="/photolist/<%= result[0].login_id%>/${dFile.raw2.filename}" width='250' height='250'> `;             
-                s +=' </th>';
-                s +=' <th>';
-                s +=" <p class='h6' style='font-family: Leelawadee'>Name:" +dFile.raw2.filename+ "</p>";
-                s +=" <p class='h6' style='font-family: Leelawadee'>ISO:" +dFile.raw2.ISO+ "</p>";
-                s +=" <p class='h6' style='font-family: Leelawadee'>Aperture: " +dFile.raw2.aperture+ "</p>";
-                s +=" <p class='h6' style='font-family: Leelawadee'>Shutter:" +dFile.raw2.shutter+ "</p>";
-                s +=" <p class='h6' style='font-family: Leelawadee'>EV:" +dFile.raw2.EV+ "</p>";
-                s +=' </th>';
-              }
-              s +=' </tr>';
-              s +=' </thead>';
-              s +=' </table>';
-
-              document.getElementById("photoShow").innerHTML= s;
-        }
-      </script>
-
+<script id="photos-data" type="application/json"><%= JSON.stringify(allPhotos) %></script>
+<script id="current-photo-id" type="application/json"><%= JSON.stringify(currentPhoto.id) %></script>
+<script src="/js/phoDetail.js" defer></script>
 <%- include('partials/footer') %>

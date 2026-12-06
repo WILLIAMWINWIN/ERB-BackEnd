@@ -1,46 +1,33 @@
 <%- include('partials/header') %>
-    <script>
-        window.onload = () => {
-            document.getElementById('loginID').focus();
-        };
-    </script>
-    <div class="container p-5 my-5 border">
-    <form role="form" id="form1" action="/login" method="post">
-        <div class="row">
-            <div class="col-sm-2"></div>
-            <label for="loginID" class="col-sm-2 control-label">Login ID:</label>
-            <div class="col-sm-6">
-                <input type="text" class="form-control" name="loginID" id="loginID" value="<%= loginID %>"/>
-            </div>
-        </div>
-        <div class="row"><br></div>
-        <div class="row">
-            <div class="col-sm-2"></div>
-            <label for="password" class="col-sm-offset-2 col-sm-2 control-label">Password:</label>
-            <div class="col-sm-6">
-                <input type="password" class="form-control" placeholder="Password" id="password" name="password"/>
-            </div>
-        </div>
-        <div class="row"><br></div>
-        <div class="row">
-            <div class="col-sm-4"></div>
-            <div class="col-sm-2">
-                <button type="submit" class="btn btn-outline-primary">Login</button>
-            </div>
-            <div class="col-sm-2">
-                <button type="button" class="btn btn-outline-secondary" onclick="window.location.href='/users/addUser'">New User</button>
-            </div>
-        </div>
-        <div class="row"><br></div>
-        <div class="row">
-            <% if (msg == "invalid") { %>
-                <h3 class="text-danger col-sm-offset-2 col-sm-6">Invalid Password</h3>
-            <% } else if (msg == "noexist") { %>
-                <h3 class="text-danger col-sm-offset-2 col-sm-6">User Profile Not Found</h3>
-            <% } else if (msg == "newdone") { %>
-                <h3 class="text-danger col-sm-offset-2 col-sm-6">New User Profile Created</h3>
-            <% } %>
-        </div>
-    </form>
+<main class="container p-5 my-5 border rounded">
+  <h2 class="mb-4">Sign In</h2>
+  <form id="loginForm" action="/login" method="post">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="mb-3 row">
+      <label for="loginID" class="col-sm-2 col-form-label">Login ID:</label>
+      <div class="col-sm-6">
+        <input type="text" class="form-control" name="loginID" id="loginID" value="<%= loginID %>" required autofocus>
+      </div>
     </div>
+    <div class="mb-3 row">
+      <label for="password" class="col-sm-2 col-form-label">Password:</label>
+      <div class="col-sm-6">
+        <input type="password" class="form-control" placeholder="Password" id="password" name="password" required>
+      </div>
+    </div>
+    <div class="mb-3 row">
+      <div class="offset-sm-2 col-sm-6 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Login</button>
+        <a href="/users/addUser" class="btn btn-outline-secondary">New User</a>
+      </div>
+    </div>
+    <% if (msg === 'invalid') { %>
+      <div class="alert alert-danger col-sm-8" role="alert">Invalid Login ID or password.</div>
+    <% } else if (msg === 'newdone') { %>
+      <div class="alert alert-success col-sm-8" role="alert">New user profile created. Please sign in.</div>
+    <% } else if (msg === 'loggedout') { %>
+      <div class="alert alert-info col-sm-8" role="alert">You have been logged out.</div>
+    <% } %>
+  </form>
+</main>
 <%- include('partials/footer') %>

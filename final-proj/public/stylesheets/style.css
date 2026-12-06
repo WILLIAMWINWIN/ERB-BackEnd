@@ -1,8 +1,80 @@
 body {
-  padding: 0;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: #f8f9fa;
 }
 
-a {
-  color: #00B7FF;
+.welcome-sidebar {
+  background-color: #7bb3e0;
+}
+
+.profile-avatar {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  object-fit: cover;
+}
+
+.album-cover {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+}
+
+.slideshow-container {
+  max-width: 480px;
+}
+
+.slide-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+}
+
+.slide-prev {
+  left: 0;
+  border-radius: 0 4px 4px 0;
+}
+
+.slide-next {
+  right: 0;
+  border-radius: 4px 0 0 4px;
+}
+
+.avatar-preview {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  display: block;
+}
+
+.upload-card {
+  max-width: 720px;
+}
+
+.upload-preview-thumb,
+.upload-result-img {
+  max-height: 96px;
+  object-fit: cover;
+}
+
+.photo-grid-img {
+  height: 280px;
+  object-fit: cover;
+}
+
+.detail-main-img {
+  max-height: 450px;
+  object-fit: contain;
+}
+
+.detail-raw-img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
 }
